@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta
+    name="description"
+    content="Mission Control is a PulseChain wealth intelligence terminal for portfolio visibility, opportunity discovery, policy-guided decisions, and secure user-controlled actions."
+  >
+  <meta name="theme-color" content="#07040f">
+  <title>Mission Control | PulseChain Wealth Intelligence</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #05030b;
+      --surface: rgba(17, 11, 31, 0.82);
+      --surface-strong: #130b25;
+      --border: rgba(190, 127, 255, 0.22);
+      --text: #f8f6ff;
+      --muted: #aaa3bf;
+      --magenta: #ff36cb;
+      --violet: #8d5cff;
+      --cyan: #42dcff;
+      --green: #55e5a4;
+      --gold: #ffc767;
+      --shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 54, 203, 0.13), transparent 30rem),
+        radial-gradient(circle at 90% 15%, rgba(66, 220, 255, 0.11), transparent 34rem),
+        radial-gradient(circle at 65% 85%, rgba(141, 92, 255, 0.12), transparent 38rem),
+        var(--background);
+      font-family:
+        Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      content: "";
+      pointer-events: none;
+      opacity: 0.2;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 1rem;
+      left: 1rem;
+      z-index: 20;
+      padding: 0.75rem 1rem;
+      color: #05030b;
+      background: var(--cyan);
+      border-radius: 0.75rem;
+      transform: translateY(-200%);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 2rem));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      min-height: 88px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.9rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border: 1px solid rgba(255, 54, 203, 0.5);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, rgba(141, 92, 255, 0.25), transparent 65%),
+        #0b0715;
+      box-shadow:
+        0 0 30px rgba(255, 54, 203, 0.2),
+        inset 0 0 20px rgba(66, 220, 255, 0.08);
+    }
+
+    .brand-mark svg {
+      width: 31px;
+      height: 31px;
+    }
+
+    .brand-copy strong,
+    .brand-copy span {
+      display: block;
+    }
+
+    .brand-copy strong {
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-copy span {
+      color: var(--muted);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .site-nav a {
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .site-nav a:hover,
+    .site-nav a:focus-visible {
+      color: var(--cyan);
+    }
+
+    .beta-pill {
+      padding: 0.55rem 0.8rem;
+      color: var(--green);
+      border: 1px solid rgba(85, 229, 164, 0.35);
+      border-radius: 999px;
+      background: rgba(85, 229, 164, 0.07);
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+      gap: clamp(3rem, 8vw, 7rem);
+      align-items: center;
+      min-height: calc(100vh - 88px);
+      padding-block: 5rem;
+    }
+
+    .eyebrow {
+      margin: 0 0 1.25rem;
+      color: var(--cyan);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(4rem, 10vw, 8.25rem);
+      line-height: 0.86;
+      letter-spacing: -0.075em;
+    }
+
+    h1 span {
+      display: block;
+      color: transparent;
+      background: linear-gradient(
+        100deg,
+        var(--magenta),
+        var(--violet) 46%,
+        var(--cyan)
+      );
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+
+    .motto {
+      margin: 2rem 0 0;
+      font-size: clamp(1.45rem, 3vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+    }
+
+    .hero-copy {
+      max-width: 680px;
+      margin: 1rem 0 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.7vw, 1.18rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 2.2rem;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 52px;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem 1.25rem;
+      border-radius: 0.9rem;
+      font-weight: 900;
+      text-decoration: none;
+      transition:
+        transform 160ms ease,
+        border-color 160ms ease,
+        box-shadow 160ms ease;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      color: #09040f;
+      background: linear-gradient(100deg, var(--cyan), var(--green));
+      box-shadow: 0 14px 40px rgba(66, 220, 255, 0.18);
+    }
+
+    .button-secondary {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .mission-visual {
+      position: relative;
+      display: grid;
+      min-height: 480px;
+      place-items: center;
+    }
+
+    .orbit {
+      position: absolute;
+      border: 1px solid rgba(141, 92, 255, 0.28);
+      border-radius: 50%;
+      animation: rotate 22s linear infinite;
+    }
+
+    .orbit-one {
+      width: 390px;
+      height: 390px;
+    }
+
+    .orbit-two {
+      width: 290px;
+      height: 290px;
+      border-color: rgba(66, 220, 255, 0.22);
+      animation-direction: reverse;
+      animation-duration: 17s;
+    }
+
+    .orbit-three {
+      width: 190px;
+      height: 190px;
+      border-color: rgba(255, 54, 203, 0.28);
+      animation-duration: 13s;
+    }
+
+    .orbit::after {
+      position: absolute;
+      top: 50%;
+      right: -6px;
+      width: 12px;
+      height: 12px;
+      content: "";
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 24px var(--cyan);
+    }
+
+    .orbit-two::after {
+      background: var(--magenta);
+      box-shadow: 0 0 24px var(--magenta);
+    }
+
+    .orbit-three::after {
+      background: var(--green);
+      box-shadow: 0 0 24px var(--green);
+    }
+
+    .command-core {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      width: 145px;
+      height: 145px;
+      place-items: center;
+      border: 1px solid rgba(255, 54, 203, 0.52);
+      border-radius: 42px;
+      background:
+        linear-gradient(145deg, rgba(255, 54, 203, 0.22), rgba(66, 220, 255, 0.08)),
+        #0c0717;
+      box-shadow:
+        0 0 80px rgba(141, 92, 255, 0.25),
+        inset 0 0 35px rgba(255, 255, 255, 0.05);
+      transform: rotate(45deg);
+    }
+
+    .command-core svg {
+      width: 88px;
+      height: 88px;
+      transform: rotate(-45deg);
+    }
+
+    .signal-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      overflow: hidden;
+      margin-top: -2rem;
+      border: 1px solid var(--border);
+      border-radius: 1.1rem;
+      background: var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .signal {
+      padding: 1.25rem;
+      background: rgba(13, 8, 24, 0.94);
+    }
+
+    .signal span,
+    .signal strong {
+      display: block;
+    }
+
+    .signal span {
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .signal strong {
+      margin-top: 0.35rem;
+      font-size: 0.98rem;
+    }
+
+    .section {
+      padding-block: 7rem;
+    }
+
+    .section-heading {
+      max-width: 760px;
+      margin-bottom: 3rem;
+    }
+
+    .section-heading h2 {
+      margin: 0.5rem 0 0;
+      font-size: clamp(2.3rem, 6vw, 4.5rem);
+      line-height: 1;
+      letter-spacing: -0.06em;
+    }
+
+    .section-heading p:last-child {
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .capability-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .capability-card {
+      position: relative;
+      min-height: 250px;
+      padding: 1.8rem;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.035), transparent),
+        var(--surface);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
+    }
+
+    .capability-card::after {
+      position: absolute;
+      right: -60px;
+      bottom: -90px;
+      width: 210px;
+      height: 210px;
+      content: "";
+      border-radius: 50%;
+      background: var(--card-glow, var(--violet));
+      filter: blur(85px);
+      opacity: 0.16;
+    }
+
+    .capability-number {
+      color: var(--cyan);
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.17em;
+    }
+
+    .capability-card h3 {
+      margin: 2.8rem 0 0.7rem;
+      font-size: 1.45rem;
+      letter-spacing: -0.035em;
+    }
+
+    .capability-card p {
+      max-width: 480px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .principles {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 3rem;
+      align-items: center;
+      padding: clamp(2rem, 5vw, 4rem);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      background:
+        radial-gradient(circle at 5% 50%, rgba(255, 54, 203, 0.12), transparent 40%),
+        var(--surface);
+    }
+
+    .principles h2 {
+      margin: 0;
+      font-size: clamp(2.4rem, 5vw, 4.3rem);
+      line-height: 1;
+      letter-spacing: -0.06em;
+    }
+
+    .principle-list {
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .principle {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1rem;
+      align-items: start;
+      padding: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 1rem;
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .principle-dot {
+      width: 11px;
+      height: 11px;
+      margin-top: 0.45rem;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 18px rgba(85, 229, 164, 0.75);
+    }
+
+    .principle strong,
+    .principle span {
+      display: block;
+    }
+
+    .principle span {
+      margin-top: 0.25rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .beta-section {
+      padding-bottom: 8rem;
+    }
+
+    .beta-card {
+      position: relative;
+      padding: clamp(2rem, 7vw, 5rem);
+      overflow: hidden;
+      text-align: center;
+      border: 1px solid rgba(66, 220, 255, 0.25);
+      border-radius: 1.6rem;
+      background:
+        radial-gradient(circle at 50% 100%, rgba(66, 220, 255, 0.16), transparent 45%),
+        radial-gradient(circle at 10% 0%, rgba(255, 54, 203, 0.14), transparent 38%),
+        var(--surface-strong);
+      box-shadow: var(--shadow);
+    }
+
+    .beta-card h2 {
+      max-width: 820px;
+      margin: 0.5rem auto 1rem;
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      line-height: 0.98;
+      letter-spacing: -0.065em;
+    }
+
+    .beta-card > p:last-of-type {
+      max-width: 710px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .beta-features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+
+    .beta-features span {
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: #d8d3e6;
+      background: rgba(255, 255, 255, 0.025);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .site-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 2rem;
+      padding-block: 2rem 3rem;
+      color: var(--muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.78rem;
+    }
+
+    .site-footer strong {
+      color: var(--text);
+    }
+
+    @keyframes rotate {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (max-width: 850px) {
+      .site-nav a {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding-top: 5rem;
+      }
+
+      .mission-visual {
+        min-height: 400px;
+      }
+
+      .signal-strip {
+        margin-top: 0;
+      }
+
+      .principles {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .shell {
+        width: min(100% - 1.25rem, 1180px);
+      }
+
+      .brand-copy span {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 4rem;
+      }
+
+      h1 {
+        font-size: clamp(3.45rem, 19vw, 5rem);
+      }
+
+      .mission-visual {
+        min-height: 330px;
+        transform: scale(0.82);
+      }
+
+      .signal-strip,
+      .capability-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .site-footer {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header shell">
+    <a class="brand" href="#" aria-label="Mission Control home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <path
+            d="M12 18L32 35L52 18V47"
+            stroke="#ff36cb"
+            stroke-width="6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M12 18V47L32 54L52 47"
+            stroke="#42dcff"
+            stroke-width="4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </span>
+
+      <span class="brand-copy">
+        <strong>Mission Control</strong>
+        <span>PulseChain wealth intelligence</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="#capabilities">Capabilities</a>
+      <a href="#principles">Principles</a>
+      <a href="#beta">Beta</a>
+      <span class="beta-pill">Private beta</span>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero shell">
+      <div>
+        <p class="eyebrow">One command deck. Total clarity.</p>
+
+        <h1>
+          Mission
+          <span>Control.</span>
+        </h1>
+
+        <p class="motto">See farther. Decide with conviction.</p>
+
+        <p class="hero-copy">
+          Mission Control transforms fragmented wallets, protocols, yield,
+          market evidence, and investment policy into one coherent wealth
+          operating system—starting with PulseChain.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button button-primary" href="#capabilities">
+            Explore the system
+          </a>
+          <a class="button button-secondary" href="#beta">
+            View beta status
+          </a>
+        </div>
+      </div>
+
+      <div class="mission-visual" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="orbit orbit-three"></div>
+
+        <div class="command-core">
+          <svg viewBox="0 0 100 100" fill="none">
+            <path
+              d="M18 27L50 54L82 27V73"
+              stroke="#ff36cb"
+              stroke-width="9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M18 27V73L50 84L82 73"
+              stroke="#42dcff"
+              stroke-width="6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <div class="signal-strip shell" aria-label="Mission Control principles">
+      <div class="signal">
+        <span>Visibility</span>
+        <strong>One unified portfolio</strong>
+      </div>
+      <div class="signal">
+        <span>Intelligence</span>
+        <strong>Evidence before action</strong>
+      </div>
+      <div class="signal">
+        <span>Control</span>
+        <strong>Your wallet remains yours</strong>
+      </div>
+    </div>
+
+    <section class="section shell" id="capabilities">
+      <div class="section-heading">
+        <p class="eyebrow">Built beyond the dashboard</p>
+        <h2>A wealth terminal that turns information into direction.</h2>
+        <p>
+          Mission Control is designed to help both newcomers and advanced
+          operators understand what they own, what is changing, and what may
+          deserve attention next.
+        </p>
+      </div>
+
+      <div class="capability-grid">
+        <article class="capability-card" style="--card-glow: #42dcff">
+          <span class="capability-number">01 / PORTFOLIO</span>
+          <h3>Unified wealth intelligence</h3>
+          <p>
+            See wallets, tokens, farms, liquidity positions, rewards,
+            reflections, history, and portfolio concentration in one
+            decision-ready view.
+          </p>
+        </article>
+
+        <article class="capability-card" style="--card-glow: #ff36cb">
+          <span class="capability-number">02 / DISCOVER</span>
+          <h3>On-chain opportunity radar</h3>
+          <p>
+            Research PulseChain assets, liquidity, yield, protocol health,
+            market evidence, and emerging opportunities without losing sight
+            of risk.
+          </p>
+        </article>
+
+        <article class="capability-card" style="--card-glow: #8d5cff">
+          <span class="capability-number">03 / DECIDE</span>
+          <h3>Policy-guided intelligence</h3>
+          <p>
+            Evaluate ideas against personal objectives, risk tolerance,
+            portfolio balance, evidence quality, and long-term investment
+            policy.
+          </p>
+        </article>
+
+        <article class="capability-card" style="--card-glow: #55e5a4">
+          <span class="capability-number">04 / ACT</span>
+          <h3>Secure action workflows</h3>
+          <p>
+            Review claims, swaps, liquidity actions, and multi-step strategies
+            while final signing remains explicitly inside the user’s browser
+            wallet.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell" id="principles">
+      <div class="principles">
+        <div>
+          <p class="eyebrow">The operating philosophy</p>
+          <h2>Power without surrendering control.</h2>
+        </div>
+
+        <div class="principle-list">
+          <div class="principle">
+            <span class="principle-dot" aria-hidden="true"></span>
+            <div>
+              <strong>User-owned custody</strong>
+              <span>
+                Mission Control never asks for a seed phrase and does not hold
+                private keys.
+              </span>
+            </div>
+          </div>
+
+          <div class="principle">
+            <span class="principle-dot" aria-hidden="true"></span>
+            <div>
+              <strong>Evidence-backed decisions</strong>
+              <span>
+                Confidence, freshness, risk, and exact-contract evidence remain
+                visible instead of being hidden behind a score.
+              </span>
+            </div>
+          </div>
+
+          <div class="principle">
+            <span class="principle-dot" aria-hidden="true"></span>
+            <div>
+              <strong>Guided and expert depth</strong>
+              <span>
+                Clear enough for a first-time user and deep enough for an
+                experienced DeFi operator.
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="beta-section shell" id="beta">
+      <div class="beta-card">
+        <p class="eyebrow">Private beta preparing for launch</p>
+        <h2>The command deck is coming online.</h2>
+        <p>
+          Mission Control is completing security, performance, usability, and
+          operational validation before its first invited public testers enter
+          the system.
+        </p>
+
+        <div class="beta-features">
+          <span>PulseChain intelligence</span>
+          <span>Browser-wallet custody</span>
+          <span>Guided + Expert modes</span>
+          <span>Evidence-first recommendations</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <div>
+      <strong>Mission Control</strong><br>
+      See farther. Decide with conviction.
+    </div>
+
+    <div>
+      Informational technology only. Not financial advice.<br>
+      Users retain control of their wallets and final decisions.
+    </div>
+  </footer>
+</body>
+</html>
