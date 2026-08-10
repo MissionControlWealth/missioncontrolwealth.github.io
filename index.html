@@ -386,6 +386,308 @@
       padding-block: 7rem;
     }
 
+    .mission-updates {
+      position: relative;
+      padding-block: clamp(5rem, 9vw, 7rem);
+    }
+
+    .mission-updates::before {
+      position: absolute;
+      top: 3.5rem;
+      right: 2rem;
+      width: min(32rem, 60vw);
+      height: min(32rem, 60vw);
+      content: "";
+      pointer-events: none;
+      border: 1px solid rgba(66, 220, 255, 0.08);
+      border-radius: 50%;
+      background: repeating-radial-gradient(
+        circle,
+        transparent 0 3.8rem,
+        rgba(66, 220, 255, 0.035) 3.85rem 3.9rem
+      );
+      mask-image: linear-gradient(to left, black, transparent 78%);
+    }
+
+    .mission-updates-panel {
+      position: relative;
+      padding: clamp(1.5rem, 4vw, 3rem);
+      overflow: hidden;
+      border: 1px solid rgba(66, 220, 255, 0.24);
+      border-radius: 1.5rem;
+      background:
+        linear-gradient(135deg, rgba(66, 220, 255, 0.045), transparent 36%),
+        linear-gradient(315deg, rgba(141, 92, 255, 0.07), transparent 38%),
+        rgba(10, 6, 19, 0.94);
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.32),
+        inset 0 1px rgba(255, 255, 255, 0.035);
+    }
+
+    .mission-updates-panel::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+      opacity: 0.12;
+      background: linear-gradient(
+        105deg,
+        transparent 0 44%,
+        rgba(66, 220, 255, 0.16) 49%,
+        transparent 54% 100%
+      );
+      background-size: 220% 100%;
+      animation: telemetry-scan 12s ease-in-out infinite;
+    }
+
+    .mission-updates-header,
+    .launch-rail,
+    .mission-log,
+    .mission-milestone,
+    .mission-updates-footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .mission-updates-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 2rem;
+      padding-bottom: 1.8rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .mission-updates-header .eyebrow {
+      margin-bottom: 0.65rem;
+    }
+
+    .mission-updates-header h2 {
+      margin: 0;
+      font-size: clamp(2.3rem, 5vw, 4.25rem);
+      line-height: 1;
+      letter-spacing: -0.06em;
+    }
+
+    .mission-updates-intro {
+      max-width: 620px;
+      margin: 0.85rem 0 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .mission-status {
+      flex: 0 0 auto;
+      padding: 0.65rem 0.85rem;
+      color: var(--cyan);
+      border: 1px solid rgba(66, 220, 255, 0.36);
+      border-radius: 999px;
+      background: rgba(66, 220, 255, 0.07);
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-align: center;
+      text-transform: uppercase;
+      box-shadow: inset 0 0 22px rgba(66, 220, 255, 0.05);
+    }
+
+    .launch-rail {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      margin: 2.5rem 0 3rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .launch-stage {
+      position: relative;
+      min-width: 0;
+      padding: 1.8rem 0.75rem 0;
+      border-top: 1px solid rgba(170, 163, 191, 0.28);
+    }
+
+    .launch-stage::before {
+      position: absolute;
+      top: -0.39rem;
+      left: 0.75rem;
+      width: 0.7rem;
+      height: 0.7rem;
+      content: "";
+      border: 2px solid var(--muted);
+      border-radius: 50%;
+      background: var(--background);
+    }
+
+    .launch-stage-complete {
+      border-color: rgba(85, 229, 164, 0.52);
+    }
+
+    .launch-stage-complete::before {
+      border-color: var(--green);
+      background: var(--green);
+      box-shadow: 0 0 15px rgba(85, 229, 164, 0.72);
+    }
+
+    .launch-stage-active {
+      border-color: rgba(66, 220, 255, 0.78);
+    }
+
+    .launch-stage-active::before {
+      border-color: var(--cyan);
+      background: var(--cyan);
+      box-shadow: 0 0 20px rgba(66, 220, 255, 0.9);
+      animation: telemetry-pulse 2.8s ease-in-out infinite;
+    }
+
+    .launch-stage span,
+    .launch-stage strong {
+      display: block;
+    }
+
+    .launch-stage span {
+      color: var(--muted);
+      font-size: 0.65rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .launch-stage-complete span {
+      color: var(--green);
+    }
+
+    .launch-stage-active span {
+      color: var(--cyan);
+    }
+
+    .launch-stage strong {
+      margin-top: 0.35rem;
+      font-size: 0.88rem;
+      line-height: 1.35;
+    }
+
+    .mission-log-heading {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+      color: var(--muted);
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .mission-log-heading::after {
+      height: 1px;
+      flex: 1;
+      content: "";
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .mission-log {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .mission-log article {
+      min-width: 0;
+      padding: 1.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 1rem;
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .mission-log h3 {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+    }
+
+    .mission-log p {
+      margin: 0.65rem 0 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+
+    .mission-log .launch-impact {
+      color: var(--cyan);
+      font-size: 0.66rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .mission-milestone {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 2rem;
+      align-items: center;
+      margin-top: 1rem;
+      padding: 1.3rem 1.4rem;
+      border: 1px solid rgba(141, 92, 255, 0.28);
+      border-radius: 1rem;
+      background: rgba(141, 92, 255, 0.06);
+    }
+
+    .mission-milestone-label {
+      display: block;
+      color: var(--magenta);
+      font-size: 0.66rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .mission-milestone h3 {
+      margin: 0.35rem 0 0;
+      font-size: clamp(1.35rem, 3vw, 1.8rem);
+      letter-spacing: -0.035em;
+    }
+
+    .mission-milestone p {
+      max-width: 680px;
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .mission-milestone .button {
+      min-height: 46px;
+      padding: 0.65rem 1rem;
+      font-size: 0.82rem;
+    }
+
+    .mission-updates-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-top: 1.4rem;
+      color: var(--muted);
+      font-size: 0.76rem;
+    }
+
+    .mission-safety {
+      color: var(--gold);
+      font-size: 0.64rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .mission-closing {
+      margin: 0;
+      text-align: center;
+    }
+
+    .mission-date {
+      white-space: nowrap;
+    }
+
     .section-heading {
       max-width: 760px;
       margin-bottom: 3rem;
@@ -581,6 +883,24 @@
       }
     }
 
+    @keyframes telemetry-pulse {
+      50% {
+        box-shadow:
+          0 0 9px rgba(66, 220, 255, 0.6),
+          0 0 0 6px rgba(66, 220, 255, 0.08);
+      }
+    }
+
+    @keyframes telemetry-scan {
+      0%, 28% {
+        background-position: 180% 0;
+      }
+
+      72%, 100% {
+        background-position: -120% 0;
+      }
+    }
+
     @media (max-width: 850px) {
       .site-nav a {
         display: none;
@@ -602,6 +922,66 @@
 
       .principles {
         grid-template-columns: 1fr;
+      }
+
+      .mission-updates-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .launch-rail {
+        grid-template-columns: 1fr;
+        margin-block: 2rem 2.5rem;
+        padding-left: 0.4rem;
+      }
+
+      .launch-stage {
+        min-height: 4.5rem;
+        padding: 0 0 1.4rem 2rem;
+        border-top: 0;
+        border-left: 1px solid rgba(170, 163, 191, 0.28);
+      }
+
+      .launch-stage::before {
+        top: 0.25rem;
+        left: -0.39rem;
+      }
+
+      .launch-stage-complete {
+        border-color: rgba(85, 229, 164, 0.52);
+      }
+
+      .launch-stage-active {
+        border-color: rgba(66, 220, 255, 0.78);
+      }
+
+      .launch-stage:last-child {
+        min-height: 0;
+        padding-bottom: 0;
+        border-color: transparent;
+      }
+
+      .mission-log {
+        grid-template-columns: 1fr;
+      }
+
+      .mission-milestone {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .mission-milestone .button {
+        width: 100%;
+      }
+
+      .mission-updates-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.65rem;
+      }
+
+      .mission-closing {
+        text-align: left;
       }
     }
 
@@ -634,6 +1014,19 @@
 
       .site-footer {
         flex-direction: column;
+      }
+
+      .mission-updates-panel {
+        padding: 1.25rem;
+        border-radius: 1.1rem;
+      }
+
+      .mission-updates-header h2 {
+        font-size: clamp(2.15rem, 12vw, 3rem);
+      }
+
+      .mission-status {
+        width: 100%;
       }
     }
 
@@ -759,6 +1152,99 @@
         <strong>Your wallet remains yours</strong>
       </div>
     </div>
+
+    <section class="mission-updates shell" aria-labelledby="mission-updates-title">
+      <div class="mission-updates-panel">
+        <header class="mission-updates-header">
+          <div>
+            <p class="eyebrow">Mission Control // Launch Telemetry</p>
+            <h2 id="mission-updates-title">Mission Critical Updates</h2>
+            <p class="mission-updates-intro">
+              Transparent progress toward a secure, limited invited beta.
+            </p>
+          </div>
+
+          <strong class="mission-status">Final systems hardening</strong>
+        </header>
+
+        <ol class="launch-rail" aria-label="Launch stages">
+          <li class="launch-stage launch-stage-complete">
+            <span>Online</span>
+            <strong>Core Platform</strong>
+          </li>
+          <li class="launch-stage launch-stage-complete">
+            <span>Verified</span>
+            <strong>Access Controls</strong>
+          </li>
+          <li class="launch-stage launch-stage-complete">
+            <span>Verified</span>
+            <strong>Recovery Path</strong>
+          </li>
+          <li class="launch-stage launch-stage-active" aria-current="step">
+            <span>Validating</span>
+            <strong>Encrypted Storage</strong>
+          </li>
+          <li class="launch-stage">
+            <span>Next</span>
+            <strong>Invited Beta</strong>
+          </li>
+        </ol>
+
+        <div class="mission-log-heading">Latest updates</div>
+
+        <div class="mission-log">
+          <article>
+            <h3>Production recovery verified</h3>
+            <p>
+              Mission Control successfully restored service and preserved the
+              original production dataset during controlled infrastructure
+              testing.
+            </p>
+            <p class="launch-impact">Launch impact // Recovery gate proven</p>
+          </article>
+
+          <article>
+            <h3>Encrypted storage cutover hardening</h3>
+            <p>
+              The final storage migration and automatic recovery sequence are
+              being reinforced before outside users are admitted.
+            </p>
+            <p class="launch-impact">Launch impact // Required before invites</p>
+          </article>
+
+          <article>
+            <h3>Encrypted backup restore drill queued</h3>
+            <p>
+              A complete encrypted backup and isolated restore verification
+              follows the successful storage cutover.
+            </p>
+            <p class="launch-impact">Launch impact // Final resilience evidence</p>
+          </article>
+        </div>
+
+        <div class="mission-milestone">
+          <div>
+            <span class="mission-milestone-label">Next milestone</span>
+            <h3>Limited Invited Beta</h3>
+            <p>
+              3–5 trusted users with read-only portfolio intelligence and
+              tightly controlled access.
+            </p>
+          </div>
+
+          <a class="button button-secondary" href="#beta">View beta status</a>
+        </div>
+
+        <footer class="mission-updates-footer">
+          <strong class="mission-safety">Execution remains disabled</strong>
+          <p class="mission-closing">
+            We launch when every critical gate is verified—not when a countdown
+            reaches zero.
+          </p>
+          <time class="mission-date" datetime="2026-08-10">August 10, 2026</time>
+        </footer>
+      </div>
+    </section>
 
     <section class="section shell" id="capabilities">
       <div class="section-heading">
